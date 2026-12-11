@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les prêts du secteur libre</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 7 <span>/</span> Crédit immobilier (2/3) — Module 1</div><h1>Les prêts du secteur libre</h1><p class="sous">Fiche mémo détaillée — classique, relais, in fine, viager hypothécaire</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J7_M1_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>La question qui classe les quatre prêts</h2>
+<div class="enc al"><span class="t">CE N'EST PAS LE TAUX — C'EST LE MOMENT</span><p><b>QUAND LE CAPITAL EST-IL REMBOURSÉ ?</b> De cette réponse découlent le coût, le risque, et le public du produit.</p></div>
+<div class="quad"><div><div class="h">Amortissable</div><b>Progressivement</b>, à chaque échéance</div><div><div class="h">Relais</div><b>En une fois</b>, au dénouement de la <b>vente</b></div><div><div class="h">In fine</div><b>En une fois</b>, au <b>terme</b> du prêt</div><div><div class="h">Viager hypoth.</div><b>Jamais</b> du vivant de l'emprunteur</div></div>
+<p><b>Le socle — rappel journée 5 :</b> dans un amortissable, l'échéance est constante mais sa composition ne l'est pas. Les intérêts se calculent sur le <b>capital restant dû</b>, <b>qui diminue</b> à chaque échéance. <i>Retenez ce point : c'est lui qui fera toute la différence avec l'in fine.</i></p>
+<h2><span class="num">2 ·</span>Le prêt relais</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>À quoi il sert</b></td><td><b>ACHETER AVANT D'AVOIR VENDU.</b> Sans lui, deux options mauvaises : <b>brader</b> le bien actuel pour vendre vite, ou <b>renoncer</b> à l'acquisition</td></tr>
+<tr><td><b>Mécanisme</b></td><td>La banque avance une <b>FRACTION</b> de la valeur estimée du bien à vendre — <b>jamais la totalité</b>. Durée <b>courte</b>. Capital remboursé <b>en une seule fois</b> au dénouement de la vente</td></tr>
+<tr><td><b>Relais SEC</b></td><td>Le prix de vente attendu <b>suffit</b> à financer l'acquisition : aucun prêt complémentaire</td></tr>
+<tr><td><b>Relais ADOSSÉ</b></td><td>Il ne suffit pas : le relais est <b>complété par un prêt amortissable</b> classique</td></tr>
+<tr><td><b>Relais RACHAT</b></td><td>Relais et nouveau prêt <b>fondus en une seule opération</b>, avec une seule échéance</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">LE RISQUE — À NOMMER DEVANT LE CLIENT</span><p><b>Premier cas : le bien NE SE VEND PAS.</b> L'emprunteur porte <b>DEUX DETTES</b> — son relais court toujours, et son nouveau prêt aussi. <b>Second cas, plus fréquent : le bien SE VEND MOINS CHER</b> que l'estimation. Le prix ne suffit pas à rembourser le relais : l'emprunteur comble la différence <b>sur ses fonds propres</b>, ou porte une <b>dette résiduelle</b>.</p></div>
+<div class="enc"><span class="t">POURQUOI LA BANQUE N'AVANCE QU'UNE FRACTION</span><p>C'est un <b>coussin de sécurité</b> contre une estimation trop optimiste. Il protège la banque — et il protège <b>le client contre lui-même</b>.</p></div>
+<div class="enc ci"><span class="t">L'OBLIGATION PROFESSIONNELLE QUI EN DÉCOULE</span><p><b>Ce risque doit être expliqué AVANT la signature, pas découvert après.</b> C'est une application directe de l'obligation d'<b>explications adéquates</b> vue en journée 4. <i>Un client qui n'a pas compris qu'il peut se retrouver avec deux dettes n'a pas été correctement informé.</i></p></div>
+<h2><span class="num">3 ·</span>Le prêt in fine</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>Mécanisme</b></td><td><b>INTÉRÊTS SEULS</b> pendant toute la durée. <b>CAPITAL EN UNE SEULE FOIS</b> au terme</td></tr>
+<tr><td><b>D'où vient le capital</b></td><td>D'un <b>PLACEMENT NANTI</b> au profit de la banque, alimenté en parallèle par l'emprunteur — le plus souvent un <b>contrat d'assurance vie</b></td></tr>
+</tbody></table>
+<div class="situ"><p>Le <b>capital restant dû NE DIMINUE JAMAIS</b> : les intérêts se calculent sur la <b>totalité</b> du montant emprunté, du premier au dernier mois</p></div>
+<p><b>Pourquoi il coûte plus</b></p>
+<div class="enc ex"><span class="t">LA DÉMONSTRATION CHIFFRÉE — 150 000 € SUR 15 ANS À 3,40 %</span><table><thead><tr><th></th><th><b>Amortissable</b></th><th><b>In fine</b></th></tr></thead><tbody>
+<tr><td><b>Mensualité de crédit</b></td><td>1 064,97 €</td><td>425,00 €</td></tr>
+<tr><td><b>Total des intérêts</b></td><td>41 695,10 €</td><td><b>76 500,00 €</b></td></tr>
+<tr><td><b>Écart</b></td><td><b>34 804,90 € de plus pour l'in fine</b></td><td>— soit plus de 80 % d'intérêts supplémentaires</td></tr>
+<tr><td colspan="3"><i>Même montant, même durée, même taux. Calculs vérifiés et reproductibles.</i></td></tr>
+</tbody></table></div>
+<div class="enc"><span class="t">ALORS POURQUOI EXISTE-T-IL ? DEUX RAISONS — ET AUCUNE N'EST LE COÛT</span><p><b>① FISCALE :</b> les intérêts restant à taux plein pendant toute la durée, ils demeurent <b>intégralement déductibles</b> des revenus fonciers. Cela a un sens sur un <b>bien locatif fortement imposé</b>, et <b>aucun sens sur une résidence principale</b>.</p><p><b>② TRÉSORERIE :</b> la mensualité de crédit est plus faible, puisqu'elle ne comporte pas de capital.</p></div>
+<div class="enc al"><span class="t">L'ERREUR À NE JAMAIS COMMETTRE</span><p><b>Dire que l'in fine est « moins cher ».</b> Ce qui est plus faible, c'est la <b>MENSUALITÉ DE CRÉDIT</b> — pas le coût, et <b>pas l'effort réel</b> : l'emprunteur alimente <b>en parallèle</b> le placement qui remboursera le capital. Le décaissement réel est comparable.</p></div>
+<h2><span class="num">4 ·</span>Le prêt viager hypothécaire</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>Mécanisme</b></td><td>Prêt <b>garanti par une hypothèque</b> sur le bien, dont le remboursement n'intervient qu'au <b>DÉCÈS</b> de l'emprunteur, ou à la <b>VENTE</b> du bien si elle intervient avant</td></tr>
+<tr><td><b>Public visé</b></td><td>Personnes <b>ÂGÉES</b>, <b>PROPRIÉTAIRES</b> de leur logement, disposant de <b>PEU DE REVENUS</b></td></tr>
+<tr><td><b>Son intérêt</b></td><td>Transformer un <b>patrimoine immobilier en ressources disponibles</b>, sans quitter son logement</td></tr>
+<tr><td><b>En pratique</b></td><td><b>PEU DISTRIBUÉ</b>, offre restreinte. Savoir ce que c'est et à qui cela peut servir — sans lui donner un poids qu'il n'a pas sur le terrain</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">ATTENTION — CE QUI N'EST PAS DU DROIT</span><p>La <b>quotité avancée</b>, la <b>durée maximale</b> et les <b>modalités de prorogation</b> du prêt relais relèvent de la <b>politique commerciale de chaque établissement</b>, non d'un texte. <b>Aucun chiffre n'est porté ici</b> : ce sont des pratiques, et elles varient d'une banque à l'autre et dans le temps.</p></div>
+<div class="enc ex"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>• <b>Relais</b> : acheter avant d'avoir vendu · avance d'une <b>fraction</b> · capital remboursé <b>en une fois</b> au dénouement.</p><p>• Ses <b>trois formes</b> : <b>sec</b> · <b>adossé</b> · <b>rachat</b>.</p><p>• <b>Le risque</b> : le bien ne se vend pas (deux dettes) ou se vend moins cher (différence à combler).</p><p>• <b>In fine</b> : intérêts seuls, capital au terme, <b>placement nanti</b> au profit de la banque.</p><p>• <b>L'in fine COÛTE PLUS CHER</b> : le capital restant dû ne diminue jamais.</p><p>• Il existe pour une raison <b>fiscale</b> et de <b>trésorerie</b> — jamais pour son coût.</p><p>• <b>Viager hypothécaire</b> : hypothèque, remboursement au <b>décès</b> ou à la <b>vente</b>. Personnes âgées, propriétaires, faibles revenus.</p></div>
+<p><b><i>Sources vérifiées au 19 août 2026.</i></b> <i>Code de la consommation, chapitre III du titre I du livre III — régime du crédit immobilier applicable à l'ensemble de ces prêts. Rappels de la</i> <b><i>journée 5</i></b> <i>(mécanique de l'amortissement, TAEG, nature des taux) et de la</i> <b><i>journée 4</i></b> <i>(obligation d'explications adéquates). Arrêté du 18 juillet 2022, annexe A, section B.4.</i> <b><i>L'exemple chiffré a été calculé et vérifié</i></b> <i>en interne : mensualité par la formule d'annuité constante, intérêts d'in fine par le produit du capital et du taux périodique. Le taux de 3,40 % est un taux de démonstration et ne reflète pas le marché du jour.</i> <b><i>Réserves :</i></b> <i>les articles du code de la consommation régissant le prêt viager hypothécaire ne sont pas cités — le module en énonce le mécanisme sans référence numérotée, à relever avant de la citer en séance ; les quotités et durées du prêt relais relèvent de la pratique de place et non d'un texte.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
